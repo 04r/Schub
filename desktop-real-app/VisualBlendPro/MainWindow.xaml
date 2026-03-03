@@ -1,0 +1,368 @@
+<Window x:Class="VisualBlendPro.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VisualBlend Pro"
+        Width="560" Height="660"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        Background="#09090B"
+        Foreground="#E4E4E7"
+        FontFamily="Segoe UI">
+  <Window.Resources>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="#111113"/>
+      <Setter Property="BorderBrush" Value="#1C1C20"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="12"/>
+      <Setter Property="Padding" Value="16,14"/>
+    </Style>
+    <Style x:Key="Btn" TargetType="Button">
+      <Setter Property="Background" Value="#16161A"/>
+      <Setter Property="Foreground" Value="#A1A1AA"/>
+      <Setter Property="BorderBrush" Value="#27272A"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="8" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#27272A"/>
+                <Setter Property="Foreground" Value="#FAFAFA"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Background" Value="#303036"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="BtnActive" TargetType="Button" BasedOn="{StaticResource Btn}">
+      <Setter Property="Background" Value="#27272A"/>
+      <Setter Property="Foreground" Value="#FAFAFA"/>
+      <Setter Property="BorderBrush" Value="#3F3F46"/>
+    </Style>
+    <Style x:Key="SectionLabel" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="10"/>
+      <Setter Property="Foreground" Value="#52525B"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+    <Style x:Key="SliderStyle" TargetType="Slider">
+      <Setter Property="Minimum" Value="0"/>
+      <Setter Property="IsSnapToTickEnabled" Value="True"/>
+      <Setter Property="TickFrequency" Value="1"/>
+      <Setter Property="Height" Value="20"/>
+      <Setter Property="Foreground" Value="#A1A1AA"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <Border Grid.Row="0" Background="#0D0D0F" Padding="24,18,24,14" BorderBrush="#1C1C20" BorderThickness="0,0,0,1">
+      <Grid>
+        <StackPanel>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Canvas x:Name="LogoCanvas" Width="28" Height="28" Margin="0,0,10,0" VerticalAlignment="Center"/>
+            <TextBlock FontSize="18" FontWeight="Bold" Foreground="#FAFAFA" Text="VisualBlend Pro" VerticalAlignment="Center"/>
+            <Border Background="#18181B" BorderBrush="#27272A" BorderThickness="1" CornerRadius="6"
+                    Padding="7,2" Margin="10,0,0,0" VerticalAlignment="Center">
+              <TextBlock FontFamily="Consolas" FontSize="10" Foreground="#52525B" Text="v1.1"/>
+            </Border>
+          </StackPanel>
+          <TextBlock x:Name="HeaderTagline" Margin="38,4,0,0" FontSize="11" Foreground="#3F3F46" Text="Minimal wheel launcher  ·  press Ctrl+; anywhere"/>
+        </StackPanel>
+        <Border HorizontalAlignment="Right" VerticalAlignment="Center"
+                Background="#18181B" BorderBrush="#27272A" BorderThickness="1"
+                CornerRadius="8" Padding="12,6">
+          <TextBlock x:Name="HeaderHotkeyBadge" FontFamily="Consolas" FontSize="12.5" Foreground="#71717A" Text="Ctrl + ;"/>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- Tab bar -->
+    <Border Grid.Row="1" Background="#0D0D0F" Padding="24,0,24,0" BorderBrush="#1C1C20" BorderThickness="0,0,0,1">
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+        <Button x:Name="TabActions" Style="{StaticResource BtnActive}" Content="Actions" Margin="0,0,4,8" Click="Tab_Click" Tag="Actions"/>
+        <Button x:Name="TabSounds" Style="{StaticResource Btn}" Content="Sounds" Margin="0,0,4,8" Click="Tab_Click" Tag="Sounds"/>
+        <Button x:Name="TabAppearance" Style="{StaticResource Btn}" Content="Appearance" Margin="0,0,0,8" Click="Tab_Click" Tag="Appearance"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Tab content area -->
+    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="24,16,24,16">
+      <Grid>
+        <!-- ACTIONS TAB -->
+        <StackPanel x:Name="PanelActions" Visibility="Visible">
+          <TextBlock Style="{StaticResource SectionLabel}" Text="KEYBIND"/>
+          <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock FontSize="12.5" FontWeight="SemiBold" Foreground="#D4D4D8" Text="Global Hotkey"/>
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                  <CheckBox x:Name="ChkCtrl" Content="Ctrl" Foreground="#A1A1AA" FontSize="11" Margin="0,0,10,0"
+                            IsChecked="True" Checked="ModifierChanged" Unchecked="ModifierChanged"/>
+                  <CheckBox x:Name="ChkAlt" Content="Alt" Foreground="#A1A1AA" FontSize="11" Margin="0,0,10,0"
+                            Checked="ModifierChanged" Unchecked="ModifierChanged"/>
+                  <CheckBox x:Name="ChkShift" Content="Shift" Foreground="#A1A1AA" FontSize="11" Margin="0,0,10,0"
+                            Checked="ModifierChanged" Unchecked="ModifierChanged"/>
+                  <CheckBox x:Name="ChkWin" Content="Win" Foreground="#A1A1AA" FontSize="11"
+                            Checked="ModifierChanged" Unchecked="ModifierChanged"/>
+                </StackPanel>
+              </StackPanel>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                <Border Background="#18181B" BorderBrush="#27272A" BorderThickness="1" CornerRadius="8" Padding="14,8" Margin="0,0,0,6">
+                  <TextBlock x:Name="HotkeyDisplayText" FontFamily="Consolas" FontSize="13" Foreground="#A1A1AA"
+                             Text="Ctrl + ;" HorizontalAlignment="Center"/>
+                </Border>
+                <Button x:Name="ChangeHotkeyBtn" Style="{StaticResource Btn}" Content="Change Key" Padding="14,5"
+                        FontSize="10.5" Click="ChangeHotkey_Click"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <TextBlock Style="{StaticResource SectionLabel}" Text="WHEEL ACTIONS"/>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <StackPanel x:Name="ActionsListPanel"/>
+              <!-- Add action row -->
+              <Border Margin="0,10,0,0" Background="#0D0D0F" CornerRadius="8" Padding="10,8" BorderBrush="#1C1C20" BorderThickness="1">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBox x:Name="AddLabelBox" Grid.Column="0" Margin="0,0,6,0"
+                           Background="#16161A" Foreground="#A1A1AA" BorderBrush="#27272A" BorderThickness="1"
+                           Padding="8,5" FontSize="11" VerticalContentAlignment="Center">
+                    <TextBox.Resources>
+                      <Style TargetType="Border"><Setter Property="CornerRadius" Value="6"/></Style>
+                    </TextBox.Resources>
+                  </TextBox>
+                  <ComboBox x:Name="AddTypeBox" Grid.Column="1" Margin="0,0,6,0"
+                            Background="#16161A" Foreground="#A1A1AA" BorderBrush="#27272A" FontSize="11"
+                            SelectedIndex="0" Padding="6,5">
+                    <ComboBoxItem Content="run"/>
+                    <ComboBoxItem Content="uri"/>
+                    <ComboBoxItem Content="shutdown"/>
+                    <ComboBoxItem Content="volume"/>
+                    <ComboBoxItem Content="brightness"/>
+                  </ComboBox>
+                  <TextBox x:Name="AddCmdBox" Grid.Column="2" Margin="0,0,6,0"
+                           Background="#16161A" Foreground="#A1A1AA" BorderBrush="#27272A" BorderThickness="1"
+                           Padding="8,5" FontSize="11" VerticalContentAlignment="Center">
+                    <TextBox.Resources>
+                      <Style TargetType="Border"><Setter Property="CornerRadius" Value="6"/></Style>
+                    </TextBox.Resources>
+                  </TextBox>
+                  <Button Grid.Column="3" Style="{StaticResource Btn}" Content="+ Add" Click="AddAction_Click"
+                          Padding="12,5" FontSize="11"/>
+                </Grid>
+              </Border>
+            </StackPanel>
+          </Border>
+
+          <TextBlock Style="{StaticResource SectionLabel}" Text="PRESETS" Margin="0,16,0,10"/>
+          <Border Style="{StaticResource Card}">
+            <WrapPanel>
+              <Button Style="{StaticResource Btn}" Content="Gaming" Margin="0,0,6,6" Tag="Gaming" Click="Preset_Click"/>
+              <Button Style="{StaticResource Btn}" Content="Productivity" Margin="0,0,6,6" Tag="Productivity" Click="Preset_Click"/>
+              <Button Style="{StaticResource Btn}" Content="Media" Margin="0,0,6,6" Tag="Media" Click="Preset_Click"/>
+              <Button Style="{StaticResource Btn}" Content="Developer" Margin="0,0,6,6" Tag="Developer" Click="Preset_Click"/>
+            </WrapPanel>
+          </Border>
+
+          <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+            <Button x:Name="OpenConfigBtn" Style="{StaticResource Btn}" Content="Edit actions.json" Margin="0,0,6,0" Padding="12,6" FontSize="11"/>
+            <Button x:Name="ReloadBtn" Style="{StaticResource Btn}" Content="Reload" Padding="12,6" FontSize="11"/>
+          </StackPanel>
+        </StackPanel>
+
+        <!-- SOUNDS TAB -->
+        <StackPanel x:Name="PanelSounds" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource SectionLabel}" Text="SOUND EFFECTS"/>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <Grid>
+                <TextBlock FontSize="12.5" FontWeight="SemiBold" Foreground="#D4D4D8" Text="Enable Sounds" VerticalAlignment="Center"/>
+                <Button x:Name="SoundToggleBtn" HorizontalAlignment="Right" Style="{StaticResource Btn}" Content="ON" Click="SoundToggle_Click"/>
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <TextBlock Style="{StaticResource SectionLabel}" Text="SOUND STYLE" Margin="0,16,0,10"/>
+          <Border Style="{StaticResource Card}">
+            <WrapPanel x:Name="SoundStylePanel">
+              <Button Style="{StaticResource BtnActive}" Content="Soft" Margin="0,0,6,6" Tag="Soft" Click="SoundStyle_Click"/>
+              <Button Style="{StaticResource Btn}" Content="Click" Margin="0,0,6,6" Tag="Click" Click="SoundStyle_Click"/>
+              <Button Style="{StaticResource Btn}" Content="Retro" Margin="0,0,6,6" Tag="Retro" Click="SoundStyle_Click"/>
+              <Button Style="{StaticResource Btn}" Content="Minimal" Margin="0,0,6,6" Tag="Minimal" Click="SoundStyle_Click"/>
+              <Button Style="{StaticResource Btn}" Content="Custom" Margin="0,0,6,6" Tag="Custom" Click="SoundStyle_Click"/>
+            </WrapPanel>
+          </Border>
+
+          <TextBlock Style="{StaticResource SectionLabel}" Text="CUSTOM SOUNDS" Margin="0,16,0,10"/>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock FontSize="11" Foreground="#52525B" Margin="0,0,0,10"
+                         Text="Pick any audio file (WAV, MP3, OGG, FLAC, M4A). It will be converted automatically."/>
+
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="70"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="open.wav" FontSize="11" Foreground="#A1A1AA" VerticalAlignment="Center" FontFamily="Consolas"/>
+                <TextBlock x:Name="OpenWavStatus" Grid.Column="1" FontSize="10.5" Foreground="#52525B" VerticalAlignment="Center" Margin="8,0"/>
+                <Button Grid.Column="2" Style="{StaticResource Btn}" Content="Browse" Padding="10,4" FontSize="10.5" Margin="0,0,4,0" Tag="open" Click="BrowseSound_Click"/>
+                <Button Grid.Column="3" Style="{StaticResource Btn}" Content="Preview" Padding="10,4" FontSize="10.5" Tag="open" Click="PreviewSound_Click"/>
+              </Grid>
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="70"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="close.wav" FontSize="11" Foreground="#A1A1AA" VerticalAlignment="Center" FontFamily="Consolas"/>
+                <TextBlock x:Name="CloseWavStatus" Grid.Column="1" FontSize="10.5" Foreground="#52525B" VerticalAlignment="Center" Margin="8,0"/>
+                <Button Grid.Column="2" Style="{StaticResource Btn}" Content="Browse" Padding="10,4" FontSize="10.5" Margin="0,0,4,0" Tag="close" Click="BrowseSound_Click"/>
+                <Button Grid.Column="3" Style="{StaticResource Btn}" Content="Preview" Padding="10,4" FontSize="10.5" Tag="close" Click="PreviewSound_Click"/>
+              </Grid>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="70"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="click.wav" FontSize="11" Foreground="#A1A1AA" VerticalAlignment="Center" FontFamily="Consolas"/>
+                <TextBlock x:Name="ClickWavStatus" Grid.Column="1" FontSize="10.5" Foreground="#52525B" VerticalAlignment="Center" Margin="8,0"/>
+                <Button Grid.Column="2" Style="{StaticResource Btn}" Content="Browse" Padding="10,4" FontSize="10.5" Margin="0,0,4,0" Tag="click" Click="BrowseSound_Click"/>
+                <Button Grid.Column="3" Style="{StaticResource Btn}" Content="Preview" Padding="10,4" FontSize="10.5" Tag="click" Click="PreviewSound_Click"/>
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- APPEARANCE TAB -->
+        <StackPanel x:Name="PanelAppearance" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource SectionLabel}" Text="BLUR"/>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <Grid>
+                <TextBlock FontSize="12" Foreground="#D4D4D8" Text="Background Blur Radius" VerticalAlignment="Center"/>
+                <TextBlock x:Name="BlurValueText" HorizontalAlignment="Right" FontFamily="Consolas" FontSize="12" Foreground="#71717A" VerticalAlignment="Center"/>
+              </Grid>
+              <Slider x:Name="BlurSlider" Style="{StaticResource SliderStyle}" Minimum="0" Maximum="60" Margin="0,8,0,0"
+                      ValueChanged="BlurSlider_Changed"/>
+            </StackPanel>
+          </Border>
+
+          <TextBlock Style="{StaticResource SectionLabel}" Text="OVERLAY" Margin="0,16,0,10"/>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <Grid>
+                <TextBlock FontSize="12" Foreground="#D4D4D8" Text="Scrim Opacity" VerticalAlignment="Center"/>
+                <TextBlock x:Name="ScrimValueText" HorizontalAlignment="Right" FontFamily="Consolas" FontSize="12" Foreground="#71717A" VerticalAlignment="Center"/>
+              </Grid>
+              <Slider x:Name="ScrimSlider" Style="{StaticResource SliderStyle}" Minimum="0" Maximum="100" Margin="0,8,0,0"
+                      ValueChanged="ScrimSlider_Changed"/>
+            </StackPanel>
+          </Border>
+
+          <TextBlock Style="{StaticResource SectionLabel}" Text="ANIMATION SPEED" Margin="0,16,0,10"/>
+          <Border Style="{StaticResource Card}">
+            <WrapPanel x:Name="AnimSpeedPanel">
+              <Button Style="{StaticResource Btn}" Content="Fast" Margin="0,0,6,0" Tag="Fast" Click="AnimSpeed_Click"/>
+              <Button Style="{StaticResource BtnActive}" Content="Normal" Margin="0,0,6,0" Tag="Normal" Click="AnimSpeed_Click"/>
+              <Button Style="{StaticResource Btn}" Content="Slow" Tag="Slow" Click="AnimSpeed_Click"/>
+            </WrapPanel>
+          </Border>
+
+          <TextBlock Style="{StaticResource SectionLabel}" Text="ACCENT COLOR" Margin="0,16,0,10"/>
+          <Border Style="{StaticResource Card}">
+            <WrapPanel x:Name="AccentColorPanel">
+              <Button Width="28" Height="28" Margin="0,0,6,6" Tag="#A1A1AA" Click="AccentColor_Click" Cursor="Hand">
+                <Button.Template>
+                  <ControlTemplate><Border Background="#A1A1AA" CornerRadius="6" BorderBrush="#3F3F46" BorderThickness="2"/></ControlTemplate>
+                </Button.Template>
+              </Button>
+              <Button Width="28" Height="28" Margin="0,0,6,6" Tag="#71717A" Click="AccentColor_Click" Cursor="Hand">
+                <Button.Template>
+                  <ControlTemplate><Border Background="#71717A" CornerRadius="6" BorderBrush="#3F3F46" BorderThickness="1"/></ControlTemplate>
+                </Button.Template>
+              </Button>
+              <Button Width="28" Height="28" Margin="0,0,6,6" Tag="#D4D4D8" Click="AccentColor_Click" Cursor="Hand">
+                <Button.Template>
+                  <ControlTemplate><Border Background="#D4D4D8" CornerRadius="6" BorderBrush="#3F3F46" BorderThickness="1"/></ControlTemplate>
+                </Button.Template>
+              </Button>
+              <Button Width="28" Height="28" Margin="0,0,6,6" Tag="#FAFAFA" Click="AccentColor_Click" Cursor="Hand">
+                <Button.Template>
+                  <ControlTemplate><Border Background="#FAFAFA" CornerRadius="6" BorderBrush="#3F3F46" BorderThickness="1"/></ControlTemplate>
+                </Button.Template>
+              </Button>
+              <Button Width="28" Height="28" Margin="0,0,6,6" Tag="#60A5FA" Click="AccentColor_Click" Cursor="Hand">
+                <Button.Template>
+                  <ControlTemplate><Border Background="#60A5FA" CornerRadius="6" BorderBrush="#3F3F46" BorderThickness="1"/></ControlTemplate>
+                </Button.Template>
+              </Button>
+              <Button Width="28" Height="28" Margin="0,0,6,6" Tag="#F472B6" Click="AccentColor_Click" Cursor="Hand">
+                <Button.Template>
+                  <ControlTemplate><Border Background="#F472B6" CornerRadius="6" BorderBrush="#3F3F46" BorderThickness="1"/></ControlTemplate>
+                </Button.Template>
+              </Button>
+              <Button Width="28" Height="28" Margin="0,0,6,6" Tag="#34D399" Click="AccentColor_Click" Cursor="Hand">
+                <Button.Template>
+                  <ControlTemplate><Border Background="#34D399" CornerRadius="6" BorderBrush="#3F3F46" BorderThickness="1"/></ControlTemplate>
+                </Button.Template>
+              </Button>
+              <Button Width="28" Height="28" Margin="0,0,0,6" Tag="#FBBF24" Click="AccentColor_Click" Cursor="Hand">
+                <Button.Template>
+                  <ControlTemplate><Border Background="#FBBF24" CornerRadius="6" BorderBrush="#3F3F46" BorderThickness="1"/></ControlTemplate>
+                </Button.Template>
+              </Button>
+            </WrapPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+
+    <!-- Footer -->
+    <Border Grid.Row="3" Background="#0D0D0F" Padding="24,12" BorderBrush="#1C1C20" BorderThickness="0,1,0,0">
+      <Grid>
+        <TextBlock FontSize="10.5" Foreground="#27272A" VerticalAlignment="Center" Text="Runs in system tray when minimized"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button x:Name="HideToTrayBtn" Style="{StaticResource Btn}" Content="Hide to Tray" Margin="0,0,6,0" Padding="12,6" FontSize="11"/>
+          <Button x:Name="ExitBtn" Style="{StaticResource Btn}" Content="Exit" Padding="12,6" FontSize="11"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

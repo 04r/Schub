@@ -1,0 +1,77 @@
+<Window x:Class="VisualBlendPro.WheelWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        Focusable="True">
+  <Grid x:Name="RootGrid" MouseDown="Scrim_MouseDown">
+    <Image x:Name="BgImage" Stretch="Fill" Opacity="0">
+      <Image.Effect>
+        <BlurEffect x:Name="BgBlur" Radius="0"/>
+      </Image.Effect>
+    </Image>
+
+    <Border x:Name="Scrim" Opacity="0">
+      <Border.Background>
+        <SolidColorBrush Color="#000000"/>
+      </Border.Background>
+    </Border>
+
+    <!-- Now Playing bar -->
+    <Border x:Name="NowPlayingBar" HorizontalAlignment="Center" VerticalAlignment="Top"
+            Margin="0,32,0,0" Opacity="0"
+            Background="#E8101012" BorderBrush="#2A2A2E" BorderThickness="1"
+            CornerRadius="12" Padding="14,10,14,10">
+      <StackPanel Orientation="Horizontal">
+        <!-- Play/Pause button -->
+        <Button x:Name="PlayPauseBtn" Click="PlayPause_Click"
+                Width="28" Height="28" Cursor="Hand"
+                VerticalAlignment="Center" Margin="0,0,10,0">
+          <Button.Template>
+            <ControlTemplate TargetType="Button">
+              <Border Background="#18181B" BorderBrush="#2A2A2E" BorderThickness="1"
+                      CornerRadius="14" Width="28" Height="28">
+                <TextBlock x:Name="PlayPauseIcon" Text="&#9654;" FontSize="11"
+                           Foreground="#A1A1AA"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="PlayPauseIcon" Property="Foreground" Value="#FAFAFA"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Button.Template>
+        </Button>
+
+        <!-- Track info -->
+        <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+          <TextBlock x:Name="NowPlayingTitle" FontSize="12" FontWeight="SemiBold"
+                     Foreground="#D4D4D8" MaxWidth="280" TextTrimming="CharacterEllipsis"/>
+          <TextBlock x:Name="NowPlayingArtist" FontSize="10"
+                     Foreground="#52525B" MaxWidth="280" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+
+        <!-- Time display -->
+        <Border Background="#18181B" BorderBrush="#2A2A2E" BorderThickness="1"
+                CornerRadius="7" Padding="8,3" VerticalAlignment="Center">
+          <TextBlock x:Name="NowPlayingTime" FontFamily="Consolas" FontSize="10.5"
+                     Foreground="#52525B"/>
+        </Border>
+      </StackPanel>
+    </Border>
+
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center"
+          RenderTransformOrigin="0.5,0.5">
+      <Grid.RenderTransform>
+        <ScaleTransform x:Name="WheelScale" ScaleX="0.85" ScaleY="0.85"/>
+      </Grid.RenderTransform>
+
+      <Canvas x:Name="WheelCanvas" Opacity="0"/>
+    </Grid>
+  </Grid>
+</Window>

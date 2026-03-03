@@ -1,0 +1,26 @@
+{
+  "hotkey": {
+    "modifiers": ["Ctrl"],
+    "key": "OemSemicolon"
+  },
+  "wheel": {
+    "size": 420,
+    "radius": 165,
+    "title": "VisualBlend Pro"
+  },
+  "sound": true,
+  "soundStyle": "Soft",
+  "blurRadius": 32,
+  "scrimOpacity": 65,
+  "animSpeed": "Normal",
+  "accentColor": "#A1A1AA",
+  "actions": [
+    { "label": "Open Notepad", "type": "run", "command": "notepad.exe" },
+    { "label": "Open Calculator", "type": "run", "command": "calc.exe" },
+    { "label": "Screenshot (Snip)", "type": "uri", "command": "ms-screenclip:" },
+    { "label": "Open Discord", "type": "run", "command": "%LOCALAPPDATA%\\Discord\\Update.exe --processStart Discord.exe" },
+    { "label": "Volume", "type": "volume", "command": "" },
+    { "label": "Shutdown PC", "type": "shutdown", "command": "poweroff" },
+    { "label": "Restart PC", "type": "shutdown", "command": "restart" }
+  ]
+}

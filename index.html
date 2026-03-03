@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VisualBlend Pro</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand__title">VisualBlend Pro</div>
+          <div class="brand__subtitle">Canvas-based visual blending playground</div>
+        </div>
+
+        <div class="status">
+          <span class="status__label">Effect</span>
+          <span class="status__dot" id="statusDot" aria-label="Effect status" title="Effect status"></span>
+          <span class="status__text" id="statusText">Idle</span>
+        </div>
+
+        <div class="modes" aria-label="Mode selection">
+          <div class="modes__label">Mode Selection</div>
+          <div class="segmented" role="group" aria-label="Mode Selection">
+            <button class="segmented__btn" id="modeSightseeing" type="button">Sightseeing</button>
+            <button class="segmented__btn" id="modeFrame" type="button">Frame</button>
+          </div>
+          <div class="keyhint" id="keyHint">
+            Hold <kbd>;</kbd> (or <kbd>Ctrl</kbd> + <kbd>;</kbd>) to open the hub
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="screenCard" aria-label="Preview screen">
+          <div class="screenCard__top">
+            <div class="screenCard__title">Fixed Layout Preview</div>
+            <div class="screenCard__meta">
+              <span class="pill">Canvas</span>
+              <span class="pill">No external assets</span>
+              <span class="pill">Mobile friendly</span>
+            </div>
+          </div>
+
+          <div class="screen" id="screen">
+            <canvas id="baseCanvas" class="screen__layer" aria-label="Base canvas"></canvas>
+            <canvas id="effectCanvas" class="screen__layer" aria-label="Effect canvas"></canvas>
+
+            <div class="hub" id="hub" aria-hidden="true">
+              <div class="hub__panel" role="dialog" aria-label="Mode hub">
+                <div class="hub__header">
+                  <div class="hub__title">Hub</div>
+                  <div class="hub__sub">While holding <kbd>;</kbd>, choose an action.</div>
+                </div>
+
+                <div class="hub__actions">
+                  <button class="hubBtn" id="hubSightseeing" type="button">
+                    <div class="hubBtn__title">Sightseeing</div>
+                    <div class="hubBtn__desc">Freeze + blur, then spin a wheel.</div>
+                  </button>
+                  <button class="hubBtn" id="hubFrame" type="button">
+                    <div class="hubBtn__title">Frame</div>
+                    <div class="hubBtn__desc">Capture a full-screen frame.</div>
+                  </button>
+                </div>
+
+                <div class="hub__footer">
+                  <div class="hub__tip">
+                    Tip: Use the on-screen “Hold ;” button on mobile.
+                  </div>
+                  <button class="ghost" id="closeHub" type="button">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screenCard__bottom">
+            <button class="holdBtn" id="holdBtn" type="button" aria-label="Hold semicolon button">
+              Hold <span class="holdBtn__kbd">;</span>
+            </button>
+            <div class="screenCard__note" id="noteText">
+              The UI layout stays fixed. Effects render on the overlay canvas only.
+            </div>
+          </div>
+        </section>
+
+        <aside class="side" aria-label="Controls">
+          <section class="panel">
+            <div class="panel__title">Wheel Customization</div>
+
+            <label class="field">
+              <div class="field__label">Wheel text</div>
+              <input id="wheelText" class="input" type="text" maxlength="32" placeholder="Open Valorant" />
+            </label>
+
+            <div class="field">
+              <div class="field__label">Wheel color</div>
+              <div class="swatches" role="group" aria-label="Wheel color">
+                <button class="swatch swatch--red" id="colorRed" type="button" aria-label="Red"></button>
+                <button class="swatch swatch--blue" id="colorBlue" type="button" aria-label="Blue"></button>
+                <button class="swatch swatch--yellow" id="colorYellow" type="button" aria-label="Yellow"></button>
+              </div>
+            </div>
+
+            <label class="field">
+              <div class="field__label">Rotation speed</div>
+              <select id="wheelSpeed" class="select">
+                <option value="slow">Slow</option>
+                <option value="medium" selected>Medium</option>
+                <option value="fast">Fast</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <div class="field__label">Blur strength</div>
+              <input id="blurStrength" class="range" type="range" min="0" max="18" step="1" value="10" />
+              <div class="field__hint"><span id="blurStrengthLabel">10</span> px</div>
+            </label>
+
+            <label class="field">
+              <div class="field__label">Release linger</div>
+              <input id="lingerMs" class="range" type="range" min="0" max="4000" step="250" value="1500" />
+              <div class="field__hint"><span id="lingerMsLabel">1500</span> ms</div>
+            </label>
+          </section>
+
+          <section class="panel">
+            <div class="panel__title">Frame Capture</div>
+            <div class="panel__desc">
+              “Frame” uses screen-capture APIs. Some browsers require a secure context
+              (local server / https) to work.
+            </div>
+
+            <div class="capture">
+              <img id="capturePreview" class="capture__img" alt="Capture preview" />
+              <div class="capture__actions">
+                <button class="primary" id="downloadCapture" type="button" disabled>Download PNG</button>
+                <button class="ghost" id="clearCapture" type="button" disabled>Clear</button>
+              </div>
+              <div class="capture__hint" id="captureHint">No capture yet.</div>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
